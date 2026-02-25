@@ -20,7 +20,7 @@ function MemberForm({ onMemberAdded, apiUrl }) {
     };
 
     return (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
+        <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }} className="form-group" >
             <input 
                 type="text" 
                 placeholder="New member name" 

@@ -15,7 +15,7 @@ function MembersList({ members, onRefresh, apiUrl }) {
             <ul style={{ listStyle: 'none', padding: 0 }}>
                 {members.map(member => (
                     <li key={member.id} style={{ borderBottom: '1px solid #ccc', padding: '10px', display: 'flex', justifyContent: 'space-between' }}>
-                        <span>{member.name} (ID: {member.id})</span>
+                        <span>{member.name} </span>
                         <button onClick={() => deleteMember(member.id)} style={{ color: 'red', cursor: 'pointer' }}>
                             Delete
                         </button>

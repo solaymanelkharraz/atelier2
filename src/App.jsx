@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import './App.css';
 import MembersList from './components/MembersList';
 import MemberForm from './components/MemberForm';
 
 function App() {
     const [members, setMembers] = useState([]);
-    // IMPORTANT: Replace this with your actual Vercel API URL
     const API_URL = "https://my-cloud-api.vercel.app/api/v1/members";
 
     const fetchMembers = () => {
