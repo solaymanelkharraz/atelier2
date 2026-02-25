@@ -11,10 +11,20 @@ function App() {
     const fetchMembers = () => {
         axios.get(API_URL)
             .then(response => {
-                // We use .result because of your functions.js structure
-                setMembers(response.data.result);
+                // Only update the list IF the backend says "success"
+                if (response.data.status === 'success') {
+                    // We add || [] to guarantee it's always an array, never undefined
+                    setMembers(response.data.result || []);
+                } else {
+                    // If the backend sends an error, log it, but don't crash the app
+                    console.error("API Error:", response.data.message);
+                    setMembers([]);
+                }
             })
-            .catch(error => console.error("Error fetching data:", error));
+            .catch(error => {
+                console.error("Network Error:", error);
+                setMembers([]);
+            });
     };
 
     // Load members when the app starts
